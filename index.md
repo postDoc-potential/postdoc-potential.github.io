@@ -1,7 +1,7 @@
 ---
 layout: default
 ---
-{% include popup.html %}
+<!-- {% include popup.html %} -->
 <section class="hero-section" >{% include hero.html %}</section>
 <div class="card-story">
     <div class="card-story-left">
