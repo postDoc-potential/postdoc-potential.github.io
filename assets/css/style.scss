@@ -612,6 +612,41 @@ section {
   color: white;
   text-decoration: none; /* no underline */
 }
+@media (max-width: 768px) {
+  .video-hero {
+    height: auto;
+    display: flex;
+    flex-direction: column-reverse;
+    padding: 2rem 1rem;
+  }
+
+  .video-hero-text,
+  .video-hero-card {
+    position: static;      /* take them out of absolute positioning */
+    transform: none;       /* cancel the translateY centering trick */
+    width: 90%;
+    max-width: 90%;
+    margin-bottom: 1.5rem;
+    text-align: center;
+    align-self: center;
+  }
+
+  .video-hero-text h1,
+  .video-hero-text p,
+  .video-hero-text button {
+    text-align: center;
+  }
+  .video-hero-text h1 {
+    font-size: 1.5rem;
+  }
+  .video-hero-text p {
+    font-size: 1rem;
+  }   
+
+  .video-hero-card {
+    aspect-ratio: 16 / 9;  /* keeps the iframe's proportions without the fixed height */
+  }
+}
 
 /* Our story block */
 
