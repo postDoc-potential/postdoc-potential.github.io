@@ -1,17 +1,68 @@
-<div
-  class="hero-image" style="border-radius: 15px;">
-  <picture>
-    <source srcset="{{ '/assets/img/hero-image.webp' | relative_url }}" type="image/webp">
-    <img src="{{ '/assets/img/hero-image.png' | relative_url }}" 
+<!-- <div class="split-section">
+  <div class="split-col hero-section">
+    <div class="hero-image">
+      <picture>
+      <source srcset="{{ '/assets/img/hero-image.webp' | relative_url }}" type="image/webp">
+      <img src="{{ '/assets/img/hero-image.png' | relative_url }}" 
           alt="Postdoc Potential — supporting early-career researchers in Earth Sciences" 
           width="1200" height="600" fetchpriority="high"
           class="responsive">
-  </picture>
-  <div class="hero-text">
+      </picture>
+    <div class="hero-text">
+      <h1 style="font-style: italic">Next Step after Your PhD</h1>
+      <br>
+      <p>
+        A webinar series for early-career researchers in Earth and Climate Sciences
+      </p>
+      <br>
+      <button><a class="hero-button" style="text-decoration:none;" href="{{ '/webinar/' | relative_url }}">Learn More</a></button>
+    </div>
+    </div>
+  </div>
+  <div class="split-col video-wrapper">
+    <iframe width="560" height="315" 
+      src="https://www.youtube.com/embed/videoseries?si=RcMxJ-ihMe9PW3xE&amp;list=PLRtOX6h38q60" 
+      title="YouTube video player"
+      frameborder="0"
+      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; 
+      picture-in-picture; web-share" 
+      referrerpolicy="strict-origin-when-cross-origin" allowfullscreen>
+    </iframe>
+  </div>
+
+</div> -->
+
+
+<div class="video-hero">
+  <div class="video-hero-bg">
+      <picture>
+      <source srcset="{{ '/assets/img/hero-image.webp' | relative_url }}" type="image/webp" class="responsive">
+      <img src="{{ '/assets/img/hero-image.png' | relative_url }}" 
+          alt="Postdoc Potential — supporting early-career researchers in Earth Sciences" 
+          width="600" height="300" fetchpriority="high"
+          class="responsive">
+      </picture>
+  </div>
+
+  <div class="video-hero-text">
     <h1 style="font-style: italic">Next Step after Your PhD</h1>
-    <br>
-    <p>A platform created for and by early-career researchers navigating postdoctoral research positions in Earth Sciences</p>
-    <br>
-    <button><a class="hero-button" style="text-decoration:none;" href="{{ '/contact' | relative_url }}">Collaborate with us</a></button>
+    <p>A webinar series for early-career researchers in Earth and Climate Sciences</p>
+    <button><a href="{{ '/webinar/' | relative_url }}">Learn More</a></button>
+  </div>
+
+  <div class="video-hero-card">
+    <iframe
+      src="https://www.youtube.com/embed/videoseries?list=PLRtOX6h38q60"
+      title="PostDoc Potential webinar playlist"
+      frameborder="0"
+      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+      referrerpolicy="strict-origin-when-cross-origin"
+      allowfullscreen>
+    </iframe>
   </div>
 </div>
+
+
+
+
+
