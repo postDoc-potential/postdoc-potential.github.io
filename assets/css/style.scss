@@ -1362,14 +1362,27 @@ form textarea {
   border: #063D88;
   }
 }
+/* =========================================================
+   EPISODE PAGE
+   ========================================================= */
 
-/* Links inside the feature layout only (global link rules untouched) */
+article.feature {
+  max-width: 1100px;
+  margin: 60px auto;
+  padding: 0 20px;
+  box-sizing: border-box;
+}
+
+
+/* =========================================================
+   FEATURE CONTENT
+   ========================================================= */
+
 .feature-content a:link,
 .feature-content a:visited,
 .feature-content a:hover,
 .feature-content a:focus,
 .feature-content a:active {
-  // text-decoration: underline !important;
   text-underline-offset: 2px;
 }
 
@@ -1385,7 +1398,11 @@ form textarea {
   text-decoration-thickness: 2px;
 }
 
-/* Favicon inside a link */
+
+/* =========================================================
+   FAVICONS
+   ========================================================= */
+
 .feature-content a img {
   display: inline;
   vertical-align: middle;
@@ -1396,14 +1413,144 @@ form textarea {
   max-width: none;
 }
 
-/* Justified paragraphs in the feature layout */
+
+/* =========================================================
+   PARAGRAPHS
+   ========================================================= */
+
 .feature-content p {
   text-align: justify;
-  hyphens: auto;          /* reduces ugly word gaps; needs lang="en" on <html> */
+  hyphens: auto;
 }
 
-@media (max-width: 768px) {
-  .feature-content p {
-    text-align: left;     /* justify on narrow screens creates uneven gaps */
+
+/* =========================================================
+   MOBILE
+   ========================================================= */
+
+@media (max-width: 600px) {
+
+  article.feature {
+    margin-top: 40px;
+    padding: 0 15px;
   }
+
+  .feature-content p {
+    text-align: left;
+  }
+
+}
+
+/* =========================================================
+   EPISODE PAGE
+   ========================================================= */
+
+article.feature {
+  max-width: 1100px;
+  margin: 60px auto;
+  padding: 0 20px;
+  box-sizing: border-box;
+}
+
+
+/* =========================================================
+   VIDEO EMBED
+   ========================================================= */
+
+.feature .video-embed {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  margin: 25px auto;
+}
+
+.feature .video-embed iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+
+/* =========================================================
+   FEATURE CONTENT
+   ========================================================= */
+
+.feature-content {
+  line-height: 1.7;
+}
+
+/* Links */
+
+.feature-content a:link,
+.feature-content a:visited,
+.feature-content a:hover,
+.feature-content a:focus,
+.feature-content a:active {
+  text-underline-offset: 2px;
+}
+
+.feature-content a:link,
+.feature-content a:visited {
+  color: #0550ae;
+}
+
+.feature-content a:hover,
+.feature-content a:focus,
+.feature-content a:active {
+  color: #063D88;
+  text-decoration-thickness: 2px;
+}
+
+
+/* =========================================================
+   FAVICONS
+   ========================================================= */
+
+.feature-content a img {
+  display: inline;
+  vertical-align: middle;
+  margin-right: 4px;
+  border: 0;
+  box-shadow: none;
+  border-radius: 0;
+  max-width: none;
+}
+
+
+/* =========================================================
+   JUSTIFIED TEXT
+   ========================================================= */
+
+/* Episode body and speaker information */
+
+.feature-content p {
+  text-align: justify;
+  hyphens: auto;
+}
+
+/* About sections */
+
+.feature-content p {
+  text-align: justify;
+}
+
+
+/* =========================================================
+   MOBILE
+   ========================================================= */
+
+@media (max-width: 600px) {
+
+  article.feature {
+    margin-top: 40px;
+    padding: 0 15px;
+  }
+
+  .feature-content p {
+    text-align: left;
+  }
+
 }
