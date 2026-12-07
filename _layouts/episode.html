@@ -1,0 +1,110 @@
+---
+layout: default
+---
+   <article class="feature">
+     <h4 style="color: grey" align="center"><i>{{ page.title }}</i></h4>
+     {% if page.description %}<h3>{{ page.description }}</h3>{% endif %}
+
+     {% if page.video_embed %}
+     <div class="video-embed">
+        <iframe width="560" height="315" src="{{ page.video_embed }}" title="{{ page.title }}" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+     </div>
+     {% endif %}
+
+     <div class="feature-content">
+       {{ content }}
+
+       {% if page.speaker %}
+       <hr>
+       <h4>{{ page.speaker.heading | default: "Guest Speaker" }}</h4>
+       <p>
+         <b>{{ page.speaker.name }}</b><br>
+         {% if page.speaker.pronouns %}<i>({{ page.speaker.pronouns }})</i><br>{% endif %}
+         {% for line in page.speaker.role_lines %}{{ line }}<br>
+         {% endfor %}
+         {% if page.speaker.institution %}{{ page.speaker.institution }}<br>{% endif %}
+         {% if page.speaker.linkedin %}
+         <a href="{{ page.speaker.linkedin }}"><img src="https://www.google.com/s2/favicons?domain=linkedin.com&amp;sz=16" alt="LinkedIn">{{ page.speaker.linkedin_label | default: page.speaker.linkedin }}</a>
+         {% endif %}
+       </p>
+
+       {% if page.speaker.about %}
+       <h5>About Speaker</h5>
+       <p>{{ page.speaker.about }}</p>
+       {% endif %}
+
+       {% if page.speaker.contact_email %}
+       <h5>{{ page.speaker.contact_label | default: "Contact for enquiries" }}</h5>
+       <p>Send a brief email with their CV to <a href="mailto:{{ page.speaker.contact_email }}">{{ page.speaker.contact_email }}</a></p>
+       {% endif %}
+       {% endif %}
+
+       {% if page.speakers %}
+       <hr>
+       <h4>{{ page.speakers_heading | default: "Guest Speakers" }}</h4>
+       {% for sp in page.speakers %}
+       <p>
+         <b>{{ sp.name }}</b><br>
+         {% if sp.pronouns %}<i>({{ sp.pronouns }})</i><br>{% endif %}
+         {% for line in sp.role_lines %}{{ line }}<br>
+         {% endfor %}
+         {% if sp.institution %}{{ sp.institution }}<br>{% endif %}
+         {% for l in sp.links %}
+           {%- if l.icon_domain -%}
+           <a href="{{ l.link }}"><img src="https://www.google.com/s2/favicons?domain={{ l.icon_domain }}&amp;sz=16" alt="">{{ l.link_label | default: l.link }}</a><br>
+           {%- else -%}
+           <a href="{{ l.link }}">{{ l.link_label | default: l.link }}</a><br>
+           {%- endif -%}
+         {% endfor %}
+       </p>
+
+       {% if sp.about %}
+       <p>{{ sp.about }}</p>
+       {% endif %}
+
+       {% if sp.contact_email %}
+       <p><i>{{ sp.contact_label | default: "Contact for enquiries" }}:</i> <a href="mailto:{{ sp.contact_email }}">{{ sp.contact_email }}</a></p>
+       {% endif %}
+
+       {% unless forloop.last %}<hr>{% endunless %}
+       {% endfor %}
+       {% endif %}
+
+       {% if page.hosts %}
+       <hr>
+       <h4>Hosts</h4>
+       {% for group in page.hosts %}
+       <p>
+         <em>{% if group.link %}From <a href="{{ group.link }}">{{ group.group }}</a>{% else %}{{ group.group }}{% endif %}{% if group.note %} {{ group.note }}{% endif %}</em>
+       </p>
+       <ul>
+         {% for person in group.people %}
+         <li>{{ person.name }}{% if person.link %} (
+           {%- if person.icon_domain -%}
+           <a href="{{ person.link }}"><img src="https://www.google.com/s2/favicons?domain={{ person.icon_domain }}&amp;sz=16" alt="">{{ person.link_label | default: person.link }}</a>
+           {%- else -%}
+           <a href="{{ person.link }}">{{ person.link_label | default: person.link }}</a>
+           {%- endif -%}
+           ){% endif %}</li>
+         {% endfor %}
+       </ul>
+       {% endfor %}
+       {% endif %}
+     </div>
+
+     {% if page.credits %}
+     <hr>
+     <h4>Credits</h4>
+     <ul>
+       {% for c in page.credits %}<li>{{ c }}</li>{% endfor %}
+     </ul>
+     {% endif %}
+
+     {% if page.references %}
+     <hr>
+     <h4>References</h4>
+     <ol>
+       {% for r in page.references %}<li>{{ r }}</li>{% endfor %}
+     </ol>
+     {% endif %}
+   </article>
