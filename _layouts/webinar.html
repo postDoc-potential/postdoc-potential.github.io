@@ -16,6 +16,7 @@ layout: default
 
   {% assign selected_layout = page.webinar_layout | default: "simple" %}
 
+  {% assign episodes = site.pages | where: "layout", "episode" | where_exp: "item", "item.title" | sort: "url" %}
 
   <!-- =====================================================
        CATEGORY LAYOUT
@@ -23,95 +24,19 @@ layout: default
 
   {% if selected_layout == "category" %}
 
-    {% for group in site.data.webinar %}
+    <section class="webinar-year">
 
-      <section class="webinar-year">
+      {% assign categories = episodes | group_by: "category" %}
 
-        <!-- <h2>{{ group.year }}</h2> -->
+      {% for category in categories %}
 
+        <div class="webinar-category">
 
-        {% assign categories = group.talks | group_by: "category" %}
+          {% if category.name != "" %}
+            <h3>{{ category.name }}</h3>
+          {% endif %}
 
-
-        {% for category in categories %}
-
-          <div class="webinar-category">
-
-            {% if category.name != "" %}
-              <h3>{{ category.name }}</h3>
-            {% endif %}
-
-
-            {% for talk in category.items %}
-
-              <article class="webinar-card">
-
-                {% if talk.img %}
-                  <img
-                    src="{{ talk.img | relative_url }}"
-                    alt="{{ talk.title | escape }}"
-                    class="webinar-card-image"
-                  >
-                {% endif %}
-
-
-                <div class="webinar-card-body">
-
-                  <h4>
-                    {% if talk.url %}
-                      <a href="{{ talk.url | relative_url }}">
-                        {{ talk.title }}
-                      </a>
-                    {% else %}
-                      {{ talk.title }}
-                    {% endif %}
-                  </h4>
-
-
-                  {% if talk.date %}
-                    <time datetime="{{ talk.date }}">
-                      {{ talk.date | date: "%d %B %Y" }}
-                    </time>
-                  {% endif %}
-
-
-                  {% if talk.description %}
-                    <p>
-                      {{ talk.description }}
-                    </p>
-                  {% endif %}
-
-                </div>
-
-              </article>
-
-            {% endfor %}
-
-          </div>
-
-        {% endfor %}
-
-      </section>
-
-    {% endfor %}
-
-
-  <!-- =====================================================
-       SIMPLE LAYOUT
-       ===================================================== -->
-
-  {% else %}
-
-    {% for group in site.data.webinar %}
-
-      <section class="webinar-year">
-
-        <!-- <h2>{{ group.year }}</h2> -->
-
-
-        <div class="webinar-grid">
-
-          {% for talk in group.talks %}
+          {% for talk in category.items %}
 
             <article class="webinar-card">
 
@@ -123,26 +48,19 @@ layout: default
                 >
               {% endif %}
 
-
               <div class="webinar-card-body">
 
                 <h4>
-                  {% if talk.url %}
-                    <a href="{{ talk.url | relative_url }}">
-                      {{ talk.title }}
-                    </a>
-                  {% else %}
+                  <a href="{{ talk.url | relative_url }}">
                     {{ talk.title }}
-                  {% endif %}
+                  </a>
                 </h4>
-
 
                 {% if talk.date %}
                   <time datetime="{{ talk.date }}">
                     {{ talk.date | date: "%d %B %Y" }}
                   </time>
                 {% endif %}
-
 
                 {% if talk.description %}
                   <p>
@@ -158,8 +76,55 @@ layout: default
 
         </div>
 
-      </section>
-    {% endfor %}
+      {% endfor %}
+
+    </section>
+
+  <!-- =====================================================
+       SIMPLE LAYOUT
+       ===================================================== -->
+
+  {% else %}
+
+    <section class="webinar-year">
+
+      <div class="webinar-grid">
+
+        {% for talk in episodes %}
+
+          <article class="webinar-card">
+
+            {% if talk.img %}
+              <img
+                src="{{ talk.img | relative_url }}"
+                alt="{{ talk.title | escape }}"
+                class="webinar-card-image"
+              >
+            {% endif %}
+
+            <div class="webinar-card-body">
+
+              <h4>
+                <a href="{{ talk.url | relative_url }}">
+                  {{ talk.description }}
+                </a>
+              </h4>
+
+              {% if talk.date %}
+                <time datetime="{{ talk.date }}">
+                  {{ talk.date | date: "%d %B %Y" }}
+                </time>
+              {% endif %}
+
+            </div>
+
+          </article>
+
+        {% endfor %}
+
+      </div>
+
+    </section>
     {% endif %}
     <div class="webinar-details-block webinar-mailing">
       <p>Find all past webinars archived on YouTube <a href="https://youtube.com/playlist?list=PLRtOX6h38q60&si=ijTDZKCEjSdIXPeH" target="_blank" rel="noopener">here</a>.</p>
